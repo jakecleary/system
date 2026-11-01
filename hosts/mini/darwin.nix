@@ -1,0 +1,42 @@
+{ pkgs, rex, bio, ... }:
+let
+  rexPkg = rex.packages.${pkgs.stdenv.hostPlatform.system}.rex;
+  home = bio.system.homeDirectory;
+in
+{
+  # Headless server: stay awake, come back after power cuts.
+  power.sleep.computer = "never";
+  power.restartAfterPowerFailure = true;
+
+  # System tailscaled (open-source daemon, runs before login) for ssh / admin.
+  # One-off: `sudo tailscale up --ssh`
+  services.tailscale.enable = true;
+
+  # Rex server, started at boot (no login needed) and running as our user.
+  # It joins the tailnet as its own embedded node "rex" (https://rex.<tailnet>.ts.net),
+  # so clients don't depend on the system tailscaled above.
+  # Same socket as a manually started server (~/Library/Application Support/rex/server.sock),
+  # so the local `rex` CLI talks to it too.
+  launchd.daemons.rex-server.serviceConfig = {
+    ProgramArguments = [
+      "${rexPkg}/bin/rex" "server" "run"
+      "--tailscale"
+      "--tailscale-hostname" "rex"
+      "--log-max-size" "50MiB"
+    ];
+    UserName = bio.system.username;
+    GroupName = "staff";
+    WorkingDirectory = home;
+    EnvironmentVariables = {
+      HOME = home;
+      USER = bio.system.username;
+      SHELL = "${pkgs.fish}/bin/fish";
+      PATH = "/etc/profiles/per-user/${bio.system.username}/bin:/run/current-system/sw/bin:/nix/var/nix/profiles/default/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin";
+      TERMINFO_DIRS = "${rexPkg}/share/terminfo:";
+    };
+    RunAtLoad = true;
+    KeepAlive = true;
+    StandardOutPath = "${home}/Library/Logs/rex-server.log";
+    StandardErrorPath = "${home}/Library/Logs/rex-server.log";
+  };
+}

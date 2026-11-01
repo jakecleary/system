@@ -40,6 +40,12 @@
     };
 
     nix-colors.url = "github:misterio77/nix-colors";
+
+    # Rex (prebuilt, stable channel). `nix flake update rex` to bump.
+    rex = {
+      url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = {
@@ -53,6 +59,7 @@
     nix-homebrew,
     nixpkgs,
     nixpkgs-unstable,
+    rex,
     self,
     ...
   }:
@@ -61,11 +68,11 @@
     nixpkgsConfig = {
       allowUnfree = true;
     };
-  in
-  {
+
     # Build darwin flake using:
-    # $ darwin-rebuild build --flake .#mini
-    darwinConfigurations."mini" = nix-darwin.lib.darwinSystem {
+    # $ darwin-rebuild build --flake .#<host>
+    # (or just `--flake .`, which picks the host by its LocalHostName)
+    mkDarwin = { darwinModules ? [], homeModules ? [] }: nix-darwin.lib.darwinSystem {
 
       system = "aarch64-darwin";
 
@@ -75,7 +82,7 @@
           nixpkgs.config = nixpkgsConfig;
         }
 
-        { _module.args = { inherit nixpkgsConfig bio; }; }
+        { _module.args = { inherit nixpkgsConfig bio rex; }; }
 
         ./configuration.nix
         ./configuration-personal.nix
@@ -99,11 +106,25 @@
         home-manager.darwinModules.home-manager {
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
-          home-manager.users.${bio.system.username} = { imports = [ ./home-base.nix ./home-personal.nix ]; };
-          home-manager.extraSpecialArgs = { inherit nix-colors nixpkgs nixpkgs-unstable nixpkgsConfig bio; };
+          home-manager.users.${bio.system.username} = {
+            imports = [ ./home-base.nix ./home-personal.nix ./modules/home/programs/rex.nix ] ++ homeModules;
+          };
+          home-manager.extraSpecialArgs = { inherit nix-colors nixpkgs nixpkgs-unstable nixpkgsConfig bio rex; };
         }
-      ];
+      ] ++ darwinModules;
       inputs = { inherit nix-darwin nixpkgs nixpkgs-unstable; };
+    };
+  in
+  {
+    # MacBook Air: Rex app (client) + Tailscale app
+    darwinConfigurations."air" = mkDarwin {
+      darwinModules = [ ./hosts/air/darwin.nix ];
+      homeModules = [ ./hosts/air/home.nix ];
+    };
+
+    # Mac mini: headless Rex server on the tailnet
+    darwinConfigurations."mini" = mkDarwin {
+      darwinModules = [ ./hosts/mini/darwin.nix ];
     };
 
     # Exported modules for use by other systems
