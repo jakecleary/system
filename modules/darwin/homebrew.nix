@@ -8,6 +8,7 @@
     brews = [];
     casks = [
       "claude"
+      "docker-desktop"
       "freedom"
       "google-chrome"
       "raycast"
