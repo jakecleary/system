@@ -44,14 +44,6 @@ in
           "WebFetch(*)"
         ];
         ask = [
-          "Bash(git push*)"
-          "Bash(git commit*)"
-          "Bash(jj new*)"
-          "Bash(jj commit*)"
-          "Bash(jj describe*)"
-          "Bash(jj rebase*)"
-          "Bash(jj git push*)"
-          "Bash(rm*)"
           "Bash(sudo*)"
         ];
         deny = [
