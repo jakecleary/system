@@ -8,6 +8,12 @@ in
   power.sleep.computer = "never";
   power.restartAfterPowerFailure = true;
 
+  # Logins allowed from these keys (public halves only; private keys stay in
+  # Bitwarden). Complements anything already in ~/.ssh/authorized_keys.
+  users.users.${bio.system.username}.openssh.authorizedKeys.keyFiles = [
+    ../../keys/jake-air.pub
+  ];
+
   # System tailscaled (open-source daemon, runs before login) for ssh / admin.
   # One-off: `sudo tailscale up --ssh`
   services.tailscale.enable = true;
