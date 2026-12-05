@@ -1,4 +1,7 @@
-{ pkgs, lib, ... }:
+{ config, pkgs, lib, ... }:
+let
+  cfg = config.services.colima;
+in
 {
   # Docker CLI (client only on macOS; bundles the compose + buildx plugins).
   home.packages = [ pkgs.docker ];
@@ -27,4 +30,22 @@
       };
     };
   };
+
+  # home-manager's agent PATH only has nix packages, but colima detects Rosetta
+  # with `pgrep oahd` (/usr/bin). Without it colima silently falls back to QEMU
+  # for amd64. Same PATH as the module, plus the macOS system dirs.
+  launchd.agents.colima-default.config.EnvironmentVariables.PATH = lib.mkForce (
+    lib.makeBinPath [
+      cfg.package
+      cfg.perlPackage
+      cfg.dockerPackage
+      cfg.sshPackage
+      cfg.coreutilsPackage
+      cfg.curlPackage
+      cfg.bashPackage
+      cfg.kubectlPackage
+      pkgs.darwin.DarwinTools
+    ]
+    + ":/usr/bin:/bin:/usr/sbin:/sbin"
+  );
 }
