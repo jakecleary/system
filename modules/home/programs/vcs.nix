@@ -40,7 +40,8 @@ in
           key = signingKey;
           backends.ssh.allowed-signers = "${allowedSigners}";
         };
-        git.sign-on-push = signingKey != null;
+        # Commits to sign when pushing (replaces the deprecated git.sign-on-push).
+        revsets.git-sign-on-push = lib.mkIf (signingKey != null) "~signed() & mine()";
       };
     };
 
