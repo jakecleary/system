@@ -82,7 +82,7 @@
           nixpkgs.config = nixpkgsConfig;
         }
 
-        { _module.args = { inherit nixpkgsConfig bio rex; }; }
+        { _module.args = { inherit nixpkgsConfig bio rex nixpkgs-unstable; }; }
 
         ./configuration.nix
 

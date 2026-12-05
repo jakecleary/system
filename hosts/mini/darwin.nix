@@ -1,5 +1,9 @@
-{ pkgs, rex, bio, ... }:
+{ pkgs, rex, bio, nixpkgs-unstable, nixpkgsConfig, ... }:
 let
+  unstable = import nixpkgs-unstable {
+    system = pkgs.stdenv.hostPlatform.system;
+    config = nixpkgsConfig;
+  };
   rexPkg = rex.packages.${pkgs.stdenv.hostPlatform.system}.rex;
   home = bio.system.homeDirectory;
 in
@@ -21,6 +25,8 @@ in
   # System tailscaled (open-source daemon, runs before login) for ssh / admin.
   # One-off: `sudo tailscale up --ssh`
   services.tailscale.enable = true;
+  # Stable lags on security releases (26.05 had 1.98 / 1.104.5; 1.104.7 fixes a CVE).
+  services.tailscale.package = unstable.tailscale;
 
   # Rex server, started at boot (no login needed) and running as our user.
   # It joins the tailnet as its own embedded node "rex" (https://rex.<tailnet>.ts.net),
