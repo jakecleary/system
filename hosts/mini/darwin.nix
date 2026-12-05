@@ -8,6 +8,10 @@ in
   power.sleep.computer = "never";
   power.restartAfterPowerFailure = true;
 
+  # Keep Remote Login (sshd) on: it's the only way in, including unlocking
+  # FileVault over ssh after a reboot.
+  services.openssh.enable = true;
+
   # Logins allowed from these keys (public halves only; private keys stay in
   # Bitwarden). Complements anything already in ~/.ssh/authorized_keys.
   users.users.${bio.system.username}.openssh.authorizedKeys.keyFiles = [
