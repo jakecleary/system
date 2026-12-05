@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 let
   # Bitwarden desktop's SSH agent (non-App-Store build).
   bitwardenAgent = "${config.home.homeDirectory}/.bitwarden-ssh-agent.sock";
@@ -9,17 +9,17 @@ in
   # Sign commits with the air key; the private half is served by Bitwarden.
   vcs.sshSigningKey = "${../../keys/jake-air.pub}";
 
-  programs.ssh.matchBlocks = {
+  programs.ssh.settings = {
     # Forward the Bitwarden agent so the mini can use these keys (git push etc.)
     # without storing a private key. `mini` resolves via Tailscale MagicDNS.
     "mini" = {
-      forwardAgent = true;
+      ForwardAgent = true;
     };
 
     # Private keys live in the Bitwarden vault, served by the desktop app's agent
     # (Settings → Enable SSH agent).
-    "*" = {
-      identityAgent = bitwardenAgent;
+    "*" = lib.hm.dag.entryAfter [ "mini" ] {
+      IdentityAgent = bitwardenAgent;
     };
   };
 
