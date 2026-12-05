@@ -1,4 +1,8 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
+let
+  # Bitwarden desktop's SSH agent (non-App-Store build).
+  bitwardenAgent = "${config.home.homeDirectory}/.bitwarden-ssh-agent.sock";
+in
 {
   home.packages = [ (pkgs.callPackage ../../pkgs/rex-app.nix { }) ];
 
@@ -13,9 +17,21 @@
     };
 
     # Private keys live in the Bitwarden vault, served by the desktop app's agent
-    # (Settings → Enable SSH agent). Path for the non-App-Store (cask) build.
+    # (Settings → Enable SSH agent).
     "*" = {
-      identityAgent = "~/.bitwarden-ssh-agent.sock";
+      identityAgent = bitwardenAgent;
+    };
+  };
+
+  # IdentityAgent only covers ssh itself. Commit signing (ssh-keygen) and agent
+  # forwarding go through $SSH_AUTH_SOCK, so point that at Bitwarden too:
+  # in shells, and for GUI apps (launchd's environment) at login.
+  home.sessionVariables.SSH_AUTH_SOCK = bitwardenAgent;
+  launchd.agents.bitwarden-ssh-auth-sock = {
+    enable = true;
+    config = {
+      ProgramArguments = [ "/bin/launchctl" "setenv" "SSH_AUTH_SOCK" bitwardenAgent ];
+      RunAtLoad = true;
     };
   };
 }
