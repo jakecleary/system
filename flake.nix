@@ -124,6 +124,7 @@
     # Mac mini: headless Rex server on the tailnet
     darwinConfigurations."mini" = mkDarwin {
       darwinModules = [ ./hosts/mini/darwin.nix ];
+      homeModules = [ ./hosts/mini/home.nix ];
     };
 
     # Exported modules for use by other systems

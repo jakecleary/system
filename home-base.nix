@@ -3,6 +3,7 @@
   imports = [
     nix-colors.homeManagerModules.default
     ./modules/home/packages.nix
+    ./modules/home/programs/containers.nix
     ./modules/home/programs/developer.nix
     ./modules/home/programs/fish.nix
     ./modules/home/programs/gpg.nix

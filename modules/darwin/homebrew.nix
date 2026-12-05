@@ -10,7 +10,6 @@
     # Desktop-only apps go in homebrew-personal.nix.
     casks = [
       "bitwarden"
-      "docker-desktop"
       "google-chrome"
       "raycast"
     ];
