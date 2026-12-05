@@ -7,7 +7,6 @@ let
 in
 {
   home.packages = [
-    (pkgs.callPackage ../../pkgs/mudita-center.nix { })
     pkgs.discord
   ];
 

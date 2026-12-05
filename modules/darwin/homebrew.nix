@@ -9,7 +9,6 @@
     casks = [
       "claude"
       "docker-desktop"
-      "freedom"
       "google-chrome"
       "raycast"
       "sublime-merge"
