@@ -20,7 +20,6 @@ in
     pkgs.hyperfine
     pkgs.mas
     pkgs.fastfetch
-    pkgs.pinentry_mac
     pkgs.ripgrep
     pkgs.sd
     pkgs.tldr

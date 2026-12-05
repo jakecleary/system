@@ -6,7 +6,6 @@
     ./modules/home/programs/containers.nix
     ./modules/home/programs/developer.nix
     ./modules/home/programs/fish.nix
-    ./modules/home/programs/gpg.nix
     ./modules/home/programs/shell.nix
     ./modules/home/programs/ssh.nix
     ./modules/home/programs/vcs.nix
