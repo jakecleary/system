@@ -6,13 +6,13 @@
     # Makes sure nix-darwin.homebrew is aware of all declared taps (otherwise it tries to delete them!)
     taps = builtins.attrNames config.nix-homebrew.taps;
     brews = [];
+    # Shared by every host (including the headless mini).
+    # Desktop-only apps go in homebrew-personal.nix.
     casks = [
-      "claude"
+      "bitwarden"
       "docker-desktop"
       "google-chrome"
       "raycast"
-      "sublime-merge"
-      "visual-studio-code"
     ];
   };
 }

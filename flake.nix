@@ -85,7 +85,6 @@
         { _module.args = { inherit nixpkgsConfig bio rex; }; }
 
         ./configuration.nix
-        ./configuration-personal.nix
 
         nix-homebrew.darwinModules.nix-homebrew
         {
@@ -107,7 +106,7 @@
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
           home-manager.users.${bio.system.username} = {
-            imports = [ ./home-base.nix ./home-personal.nix ./modules/home/programs/rex.nix ] ++ homeModules;
+            imports = [ ./home-base.nix ./modules/home/programs/rex.nix ] ++ homeModules;
           };
           home-manager.extraSpecialArgs = { inherit nix-colors nixpkgs nixpkgs-unstable nixpkgsConfig bio rex; };
         }
@@ -118,8 +117,8 @@
   {
     # MacBook Air: Rex app (client) + Tailscale app
     darwinConfigurations."air" = mkDarwin {
-      darwinModules = [ ./hosts/air/darwin.nix ];
-      homeModules = [ ./hosts/air/home.nix ];
+      darwinModules = [ ./configuration-personal.nix ./hosts/air/darwin.nix ];
+      homeModules = [ ./home-personal.nix ./hosts/air/home.nix ];
     };
 
     # Mac mini: headless Rex server on the tailnet
