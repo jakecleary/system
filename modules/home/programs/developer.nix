@@ -36,10 +36,10 @@ in
           "Bash(jj show*)"
           "Bash(jj evolog*)"
           "Bash(jj obslog*)"
-          "Read(*)"
+          "Read"
           "LS(*)"
-          "Grep(*)"
-          "Glob(*)"
+          "Grep"
+          "Glob"
           "WebSearch(*)"
           "WebFetch(*)"
         ];
