@@ -28,7 +28,7 @@ Then:
 
 1. Open **Tailscale** from /Applications. Allow the VPN configuration and system extension when macOS asks, then log in.
 2. Open **Rex** from `~/Applications/Home Manager Apps`.
-3. Run `rex terminfo setup` once. It adds Rex's ssh guard to your own `~/.ssh/config`, which this repo doesn't manage.
+3. Run `rex terminfo setup` once. It writes the per-account guard file that the generated `~/.ssh/config` already includes.
 
 ## 3. Mac mini
 
