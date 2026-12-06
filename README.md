@@ -44,26 +44,26 @@ sh <(curl -L https://nixos.org/nix/install)
 
 4. Clone this repo.
 ```
-cd  ~/Developer
+cd ~/Developer/src/jakecleary
 ```
 ```
-git clone git@github.com:jakecleary/sys.git
+git clone git@github.com:jakecleary/system.git
 ```
 
 5. Install nix-darwin.
 ```
-nix run nix-darwin -- switch --flake ~/Developer/sys
+nix run nix-darwin -- switch --flake ~/Developer/src/jakecleary/system
 ```
 
 6. Init system using nix-darwin
 ```
-darwin-rebuild switch --flake ~/Developer/sys
+darwin-rebuild switch --flake ~/Developer/src/jakecleary/system
 ```
 
 ## Applying config changes to the system
 
 ```
-darwin-rebuild switch --flake ~/Developer/sys
+darwin-rebuild switch --flake ~/Developer/src/jakecleary/system
 ```
 
 ## Updating existing package sources & packages
@@ -75,5 +75,5 @@ nix flake update
 
 2. Update packages based on updated input sources.
 ```
-darwin-rebuild switch --flake /Developer/sys
+darwin-rebuild switch --flake ~/Developer/src/jakecleary/system
 ```
