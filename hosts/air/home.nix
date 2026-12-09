@@ -4,7 +4,10 @@ let
   bitwardenAgent = "${config.home.homeDirectory}/.bitwarden-ssh-agent.sock";
 in
 {
-  home.packages = [ (pkgs.callPackage ../../pkgs/rex-app.nix { }) ];
+  home.packages = [
+    (pkgs.callPackage ../../pkgs/rex-app.nix { })
+    (pkgs.callPackage ../../pkgs/t3code-app.nix { })
+  ];
 
   # Sign commits with the air key; the private half is served by Bitwarden.
   vcs.sshSigningKey = "${../../keys/jake-air.pub}";

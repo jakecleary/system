@@ -1,5 +1,13 @@
-{ config, ... }:
+{ config, pkgs, ... }:
 {
+  # T3 Code: the `t3` CLI/server, plus the desktop app. Its Antigravity
+  # provider needs `node` on the daemon's PATH.
+  home.packages = [
+    (pkgs.callPackage ../../pkgs/t3code.nix { })
+    (pkgs.callPackage ../../pkgs/t3code-app.nix { })
+    pkgs.nodejs
+  ];
+
   # Workload machine (8 cores / 16 GB): give the container VM more room.
   services.colima.profiles.default.settings = {
     cpu = 6;

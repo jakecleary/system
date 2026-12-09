@@ -127,6 +127,12 @@
       homeModules = [ ./hosts/mini/home.nix ];
     };
 
+    # Our own packages: `nix build .#t3code`, `nix run .#t3code -- serve`
+    packages.aarch64-darwin = let pkgs = nixpkgs.legacyPackages.aarch64-darwin; in {
+      t3code = pkgs.callPackage ./pkgs/t3code.nix { };
+      t3code-app = pkgs.callPackage ./pkgs/t3code-app.nix { };
+    };
+
     # Exported modules for use by other systems
     homeManagerModules.default = ./home-base.nix;
     darwinModules.configuration = ./configuration.nix;
