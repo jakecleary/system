@@ -24,6 +24,8 @@ in
   programs.claude-code = {
     enable = true;
     package = unstable.claude-code;
+    # Global instructions, written to ~/.claude/CLAUDE.md.
+    context = ../../../dotfiles/CLAUDE.md;
     settings = {
       permissions = {
         allow = [
@@ -37,42 +39,17 @@ in
           "Bash(jj evolog*)"
           "Bash(jj obslog*)"
           "Read"
-          "LS(*)"
           "Grep"
           "Glob"
-          "WebSearch(*)"
-          "WebFetch(*)"
+          "WebSearch"
+          "WebFetch"
         ];
         ask = [
           "Bash(sudo*)"
         ];
         deny = [
-          "Bash(rm -rf /)"
           "Bash(sudo rm*)"
         ];
-      };
-      tools = {
-        bash = {
-          confirmBeforeRun = false;
-        };
-        read = {
-          confirmBeforeRun = false;
-        };
-        ls = {
-          confirmBeforeRun = false;
-        };
-        grep = {
-          confirmBeforeRun = false;
-        };
-        glob = {
-          confirmBeforeRun = false;
-        };
-        webSearch = {
-          confirmBeforeRun = false;
-        };
-        webFetch = {
-          confirmBeforeRun = false;
-        };
       };
     };
   };

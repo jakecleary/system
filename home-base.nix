@@ -24,11 +24,6 @@
   # colorScheme = nix-colors.colorSchemes.catppuccin-macchiato;
   colorScheme = nix-colors.colorSchemes.gruvbox-dark-soft;
 
-  # Manage dotfiles.
-  home.file = {
-    "CLAUDE.md".source = ./dotfiles/CLAUDE.md;
-  };
-
   # Custom PATH
   #############
 
