@@ -8,11 +8,11 @@
 #   nix store prefetch-file https://github.com/pingdotgg/t3code/releases/download/v<version>/T3-Code-<version>-arm64.zip
 stdenvNoCC.mkDerivation rec {
   pname = "t3code-app";
-  version = "0.1.15";
+  version = "0.1.16";
 
   src = fetchurl {
     url = "https://github.com/pingdotgg/t3code/releases/download/v${version}/T3-Code-${version}-arm64.zip";
-    hash = "sha256-g7TmXrl0Rx1UZPQDMZ7ES3aOqklDzf13joyQuMHM6qk=";
+    hash = "sha256-hypai4NJwdynX6T8HgPsDqETpNqlvXjlBPzxNSSNmRo=";
   };
 
   nativeBuildInputs = [ unzip ];

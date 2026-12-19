@@ -13,11 +13,11 @@
 #   nix hash convert --hash-algo sha256 --to sri <hex>
 stdenvNoCC.mkDerivation rec {
   pname = "t3code";
-  version = "0.1.15";
+  version = "0.1.16";
 
   src = fetchurl {
     url = "https://github.com/pingdotgg/t3code/releases/download/v${version}/t3-${version}-darwin-arm64.tar.gz";
-    hash = "sha256-3yh5QOjHWyP3Zrx3EQNR4dRWmrnp5idzzE462+EAnWQ=";
+    hash = "sha256-qctVo5yY59E16WbtzMIioIx926I8lQ5nMKPgRe/XFLE=";
   };
 
   nativeBuildInputs = [ makeBinaryWrapper ];
