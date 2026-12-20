@@ -5,6 +5,7 @@
     "claude"
     "onedrive"
     "pocket-casts"
+    "proton-drive"
     "rekordbox"
     "spotify"
     "sublime-merge"

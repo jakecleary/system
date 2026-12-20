@@ -9,7 +9,7 @@
     # Shared by every host (including the headless mini).
     # Desktop-only apps go in homebrew-personal.nix.
     casks = [
-      "bitwarden"
+      "proton-pass"
       "google-chrome"
       "raycast"
     ];

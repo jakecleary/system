@@ -21,7 +21,7 @@ in
   services.openssh.enable = true;
 
   # Logins allowed from these keys (public halves only; private keys stay in
-  # Bitwarden). Complements anything already in ~/.ssh/authorized_keys.
+  # Proton Pass). Complements anything already in ~/.ssh/authorized_keys.
   users.users.${bio.system.username}.openssh.authorizedKeys.keyFiles = [
     ../../keys/jake-air.pub
   ];

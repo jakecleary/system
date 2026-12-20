@@ -33,7 +33,7 @@ in
           email = bio.persona.email;
         };
         # Sign when pushing rather than on every rewrite: on the air each signature
-        # is a Bitwarden approval.
+        # goes through the Proton Pass agent.
         signing = lib.mkIf (signingKey != null) {
           behavior = "drop";
           backend = "ssh";

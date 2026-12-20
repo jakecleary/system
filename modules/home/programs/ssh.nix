@@ -8,7 +8,7 @@
     includes = lib.mkAfter [ "~/.ssh/config.local" ];
 
     # Hosts every machine needs (public names only). Keys come from the agent:
-    # Bitwarden on the air, forwarded to the mini (`rex forward ssh-agent`).
+    # Proton Pass on the air, forwarded to the mini (`rex forward ssh-agent`).
     settings = {
       # planopticon.uk's server (deploys, `mise live-db`).
       "planopticon" = {
